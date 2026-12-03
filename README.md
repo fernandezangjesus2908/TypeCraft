@@ -1,6 +1,6 @@
-<<<<<<< HEAD
+
 # TypeCraft
-=======
+
 <div align="center">
 
 <img src="build/icon.png" width="104" alt="Icono de TypeCraft">
