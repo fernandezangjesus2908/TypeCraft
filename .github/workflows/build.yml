@@ -1,0 +1,61 @@
+name: Build AppImage
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Compilar TypeCraft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar el AppImage
+        run: npx electron-builder --linux AppImage --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Verificar las librerías de TypeScript
+        run: |
+          count="$(ls dist/linux-unpacked/resources/tslib/*.d.ts | wc -l)"
+          echo "Librerías encontradas: $count"
+          test "$count" -eq 99
+
+      - name: Subir el AppImage como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: TypeCraft-AppImage
+          path: dist/*.AppImage
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publicar la Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.AppImage --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.AppImage \
+              --title "TypeCraft $GITHUB_REF_NAME" \
+              --generate-notes
+          fi

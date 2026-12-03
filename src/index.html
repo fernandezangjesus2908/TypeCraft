@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>TypeCraft · laboratorio de TypeScript</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11.7 6.5H8.9A2.9 2.9 0 0 0 6 9.4v3.7a3.7 3.7 0 0 1-3.7 3.7 3.7 3.7 0 0 1 3.7 3.7v3.7a2.9 2.9 0 0 0 2.9 2.9h2.8"/>
+    <path d="M20.3 6.5h2.8A2.9 2.9 0 0 1 26 9.4v3.7a3.7 3.7 0 0 0 3.7 3.7 3.7 3.7 0 0 0-3.7 3.7v3.7a2.9 2.9 0 0 1-2.9 2.9h-2.8"/>
+    <path d="m16 10.9 1.5 3.6 3.6 1.5-3.6 1.5L16 21.1l-1.5-3.6-3.6-1.5 3.6-1.5L16 10.9Z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13.5 3H6.8A1.8 1.8 0 0 0 5 4.8v14.4A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.8-1.8V8.2L13.5 3Z"/><path d="M13.5 3v5.2H19"/>
+  </symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 7.5A1.9 1.9 0 0 1 5.4 5.6h4.2l2 2.2h6.9a1.9 1.9 0 0 1 1.9 1.9v7.2a1.9 1.9 0 0 1-1.9 1.9H5.4a1.9 1.9 0 0 1-1.9-1.9V7.5Z"/>
+  </symbol>
+  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 3.8h11L20.2 8v11.2A1.8 1.8 0 0 1 18.4 21H5.6a1.8 1.8 0 0 1-1.8-1.8V5.6A1.8 1.8 0 0 1 5 3.8Z"/><path d="M7.5 3.8v5.4h8V3.8M7.5 21v-6.4h9V21"/>
+  </symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.9 3.3-.1-.1a1.7 1.7 0 0 0-1.8-.2 1.7 1.7 0 0 0-1 1.5V21h-4v-.2a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-2-3.3.2-.1a1.7 1.7 0 0 0 .2-1.9 1.7 1.7 0 0 0-1.5-1H4v-4h.2a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.9-3.3.1.1a1.7 1.7 0 0 0 1.9.2A1.7 1.7 0 0 0 10.2 3V2.8h4V3a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 2 3.3-.2.1a1.7 1.7 0 0 0-.2 1.9 1.7 1.7 0 0 0 1.5 1h.2v4h-.2a1.7 1.7 0 0 0-1.5 1.1Z"/>
+  </symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m18.5 16 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/>
+  </symbol>
+  <symbol id="i-minimize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+    <path d="M6 12h12"/>
+  </symbol>
+  <symbol id="i-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+    <rect x="6" y="6" width="12" height="12" rx="1"/>
+  </symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5h8A1.5 1.5 0 0 1 19 6.5v8a1.5 1.5 0 0 1-1.5 1.5H16"/><rect x="5" y="9" width="10" height="10" rx="1.5"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+    <path d="m7 7 10 10M17 7 7 17"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.6"/><path d="m8.3 12.2 2.5 2.5 4.9-5.2"/>
+  </symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.7 21 19H3L12 3.7Z"/><path d="M12 9v4.4M12 16.7v.1"/>
+  </symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"/>
+  </symbol>
+  <symbol id="i-arrow-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 4h6v6M20 4l-8.5 8.5M19 14v4.3a1.8 1.8 0 0 1-1.8 1.8H5.5a1.8 1.8 0 0 1-1.8-1.8V6.8A1.8 1.8 0 0 1 5.5 5H10"/>
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="8.5" y="8.5" width="11.7" height="11.7" rx="1.8"/><path d="M5.5 15.5h-.8A1.7 1.7 0 0 1 3 13.8V4.8A1.7 1.7 0 0 1 4.7 3h9a1.7 1.7 0 0 1 1.7 1.7v.8"/>
+  </symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13.5 3H6.8A1.8 1.8 0 0 0 5 4.8v14.4A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.8-1.8V8.2L13.5 3Z"/><path d="M13.5 3v5.2H19M8.4 12h7.2M8.4 15.5h7.2M8.4 19h4.2"/>
+  </symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="8.2" cy="15.8" r="4.2"/><path d="m11.2 12.8 8-8M16.4 7.6l2.4 2.4M14 10l2.4 2.4"/>
+  </symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.5 12s3.5-5.8 9.5-5.8S21.5 12 21.5 12s-3.5 5.8-9.5 5.8S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/>
+  </symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4.5 20 20.5M9.6 6.5A10 10 0 0 1 12 6.2c6 0 9.5 5.8 9.5 5.8a17 17 0 0 1-3 3.6M6.1 8.2A16 16 0 0 0 2.5 12s3.5 5.8 9.5 5.8a9.8 9.8 0 0 0 4.1-.9M10.2 10.2a2.8 2.8 0 0 0 4 3.9"/>
+  </symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.2 3h5.6M10 3v6.2L4.8 18a1.9 1.9 0 0 0 1.7 2.8h11a1.9 1.9 0 0 0 1.7-2.8L14 9.2V3"/><path d="M7.3 15h9.4"/>
+  </symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 11a8 8 0 0 0-14.7-4.3L3 9M3 4.5V9h4.5M4 13a8 8 0 0 0 14.7 4.3L21 15M21 19.5V15h-4.5"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4.8" y="10" width="14.4" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>
+  </symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.4 4.5l-2.8 15"/>
+  </symbol>
+</svg>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-mark"><svg class="icon"><use href="#i-logo"/></svg></div>
+  <div class="boot-name">TypeCraft</div>
+  <div class="boot-track"><span></span></div>
+</div>
+
+<div class="app">
+  <header class="titlebar">
+    <div class="brand">
+      <span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span>
+      <span class="brand-copy">
+        <strong>TypeCraft</strong>
+        <small>laboratorio de TypeScript</small>
+      </span>
+    </div>
+
+    <button class="file-chip" id="fileChip" type="button" title="Abrir un archivo .ts">
+      <svg class="icon"><use href="#i-file"/></svg>
+      <span id="fileName">mi-espacio.ts</span>
+      <span class="dirty-dot" id="dirtyDot" hidden title="Cambios sin guardar"></span>
+    </button>
+
+    <div class="titlebar-actions">
+      <button class="icon-button" id="openFileBtn" type="button" title="Abrir archivo · Ctrl+O" aria-label="Abrir archivo">
+        <svg class="icon"><use href="#i-folder"/></svg>
+      </button>
+      <button class="icon-button" id="saveFileBtn" type="button" title="Guardar archivo · Ctrl+S" aria-label="Guardar archivo">
+        <svg class="icon"><use href="#i-save"/></svg>
+      </button>
+      <button class="settings-button" id="settingsBtn" type="button">
+        <svg class="icon"><use href="#i-settings"/></svg><span>Ajustes</span>
+      </button>
+      <button class="consult-button" id="consultBtn" type="button" title="Compilar y pedir mentoría · Ctrl+Enter">
+        <svg class="icon"><use href="#i-spark"/></svg>
+        <span>Consultar mentor</span>
+        <kbd>Ctrl ↵</kbd>
+      </button>
+    </div>
+
+    <div class="window-controls">
+      <button class="window-btn" id="winMin" type="button" aria-label="Minimizar" title="Minimizar"><svg class="icon"><use href="#i-minimize"/></svg></button>
+      <button class="window-btn" id="winMax" type="button" aria-label="Maximizar" title="Maximizar"><svg class="icon"><use href="#i-maximize"/></svg></button>
+      <button class="window-btn close" id="winClose" type="button" aria-label="Cerrar" title="Cerrar"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <section class="workbench" aria-label="Lienzo de TypeScript">
+      <div class="editor-header">
+        <div class="tabs" role="tablist" aria-label="Vistas del editor">
+          <button class="tab is-active" id="tabCode" data-tab="code" type="button" role="tab" aria-selected="true">
+            <span class="tab-dot"></span> código <span class="tab-suffix">.ts</span>
+          </button>
+          <button class="tab" id="tabOutput" data-tab="output" type="button" role="tab" aria-selected="false">
+            <span class="js-badge">JS</span> salida
+          </button>
+        </div>
+        <div class="editor-controls">
+          <label class="mini-switch" title="Compila mientras escribes. Solo guarda notas locales.">
+            <input type="checkbox" id="liveToggle" checked>
+            <span class="mini-switch-track"></span>
+            <span>Chequeo en vivo</span>
+          </label>
+          <span class="control-divider"></span>
+          <button class="soft-button" id="demoBtn" type="button" title="Carga un ejemplo con un error para ver el mentor en acción">
+            <svg class="icon"><use href="#i-flask"/></svg> Ejemplo con error
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-area">
+        <div id="editor" class="editor" aria-label="Editor de código TypeScript"></div>
+        <div class="output-pane" id="outputPane" hidden>
+          <div class="output-head">
+            <span><span class="js-badge">JS</span> JavaScript generado</span>
+            <button class="soft-icon" id="copyJsBtn" type="button" title="Copiar JavaScript">
+              <svg class="icon"><use href="#i-copy"/></svg> Copiar
+            </button>
+          </div>
+          <pre id="output" tabindex="0"></pre>
+        </div>
+      </div>
+
+      <section class="problems" id="problemsPanel" aria-label="Problemas de compilación">
+        <div class="problems-head">
+          <div class="problems-title">
+            <svg class="icon"><use href="#i-alert"/></svg>
+            <span>Problemas</span>
+            <span class="problem-count" id="problemCount">0</span>
+          </div>
+          <span class="problems-meta" id="problemsMeta">TypeScript está despierto</span>
+          <button class="soft-icon collapse-btn" id="problemsToggle" type="button" aria-expanded="true" aria-label="Contraer problemas">
+            <svg class="icon"><use href="#i-chevron"/></svg>
+          </button>
+        </div>
+        <div class="problems-body" id="problemsBody">
+          <div class="clean-state">
+            <span class="clean-dot"></span>
+            <span>Sin errores de tipos. Sigue explorando.</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="statusbar">
+        <div class="status-left">
+          <span class="ts-badge"><svg class="icon"><use href="#i-code"/></svg> TypeScript <span id="tsVersion">5.9</span></span>
+          <span class="status-divider"></span>
+          <span class="strict-badge" id="strictBadge">estricto</span>
+          <span class="compile-status" id="compileStatus">Listo</span>
+        </div>
+        <div class="status-right">
+          <button id="cursorPos" type="button">Ln 1, Col 1</button>
+          <span>Spaces: 2</span>
+          <span>UTF-8</span>
+        </div>
+      </footer>
+    </section>
+
+    <aside class="mentor" id="mentorPane" aria-label="Cuaderno del mentor">
+      <div class="mentor-head">
+        <div class="mentor-orb" aria-hidden="true">
+          <span class="orb-ring ring-one"></span>
+          <span class="orb-ring ring-two"></span>
+          <span class="orb-core"><svg class="icon"><use href="#i-spark"/></svg></span>
+        </div>
+        <div class="mentor-title">
+          <div class="mentor-kicker">
+            <span>Cuaderno del mentor</span>
+            <span class="provider-chip" id="aiChip"><span class="chip-dot"></span><span id="aiChipText">Pollinations · gratis</span></span>
+          </div>
+          <h1>Pistas, no soluciones.</h1>
+        </div>
+        <button class="paper-icon" id="mentorSettingsBtn" type="button" title="Configurar el mentor" aria-label="Configurar el mentor">
+          <svg class="icon"><use href="#i-settings"/></svg>
+        </button>
+      </div>
+
+      <div class="mentor-scroll" id="mentorScroll">
+        <div class="mentor-state" id="mentorState">
+          <div class="welcome">
+            <p class="paper-eyebrow">Sesión libre · sin ruta obligatoria</p>
+            <h2 class="welcome-title">Escribe. Se rompe. <em>Pregunta.</em></h2>
+            <p class="welcome-lede">Este es tu lienzo de TypeScript. No hay lecciones que aprobar: hay código, errores y un mentor que te ayuda a entenderlos sin escribir la respuesta por ti.</p>
+            <ol class="welcome-steps">
+              <li><span>01</span><div><strong>Escribe o pega tu código</strong><p>El compilador lo revisa en local mientras trabajas.</p></div></li>
+              <li><span>02</span><div><strong>Si algo falla, aparecen notas</strong><p>Un archivo <code>.md</code> guarda las pistas y el diagnóstico.</p></div></li>
+              <li><span>03</span><div><strong>Pide una segunda mirada</strong><p>La IA propone preguntas y pistas progresivas. Nunca la solución entera.</p></div></li>
+            </ol>
+            <div class="welcome-note">
+              <svg class="icon"><use href="#i-spark"/></svg>
+              <p><strong>¿Quieres verlo en acción?</strong> Carga un ejemplo con un error de tipos y observa cómo se escribe el cuaderno.</p>
+              <button class="paper-link" id="welcomeDemoBtn" type="button">Probar un error <span>→</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="ai-thinking" id="aiThinking" hidden>
+          <div class="thinking-lines"><span></span><span></span><span></span></div>
+          <p id="thinkingText">Leyendo el error y preparando preguntas…</p>
+          <small>El mentor no va a escribir la solución.</small>
+        </div>
+        <article class="notes-prose" id="notesView" hidden></article>
+      </div>
+
+      <div class="mentor-dock" id="mentorDock">
+        <div class="dock-top">
+          <span class="notes-label" id="notesLabel">Tu cuaderno está listo</span>
+          <button class="text-icon" id="copyPromptBtn" type="button" title="Copiar el prompt para otra IA">
+            <svg class="icon"><use href="#i-copy"/></svg> Copiar prompt
+          </button>
+        </div>
+        <button class="ai-button" id="askAiBtn" type="button">
+          <svg class="icon"><use href="#i-spark"/></svg>
+          <span id="aiBtnLabel">Profundizar con IA</span>
+          <span class="ai-button-hint">Ctrl ↵</span>
+        </button>
+        <div class="dock-links">
+          <button id="openNotesBtn" type="button"><svg class="icon"><use href="#i-doc"/></svg> Abrir .md</button>
+          <button id="notesFolderBtn" type="button"><svg class="icon"><use href="#i-folder"/></svg> Carpeta</button>
+          <span class="dock-divider"></span>
+          <button id="braveBtn" type="button" title="Copiar prompt y abrir Brave">Brave IA <svg class="icon"><use href="#i-arrow-out"/></svg></button>
+          <button id="googleBtn" type="button" title="Copiar prompt y abrir Google AI Mode">Google IA <svg class="icon"><use href="#i-arrow-out"/></svg></button>
+        </div>
+      </div>
+
+      <div class="mentor-foot">
+        <span id="notesPath">Notas locales</span>
+        <span class="privacy-note"><svg class="icon"><use href="#i-lock"/></svg> Tu código solo sale al consultar</span>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="modal-layer" id="settingsModal" hidden>
+  <div class="modal-backdrop" data-close-settings></div>
+  <section class="settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <header class="settings-head">
+      <div>
+        <p class="settings-eyebrow">Configuración</p>
+        <h2 id="settingsTitle">Tu mentor, a tu manera.</h2>
+        <p>TypeCraft compila en local. La IA solo interviene cuando tú la consultas.</p>
+      </div>
+      <button class="paper-icon close-settings" type="button" data-close-settings aria-label="Cerrar ajustes">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </header>
+
+    <div class="settings-body">
+      <section class="settings-section">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <div><h3>Proveedor de IA</h3><p>Elige cómo quieres recibir la mentoría. Pollinations funciona sin clave.</p></div>
+        </div>
+        <div class="provider-grid" id="providerGrid"></div>
+        <div class="provider-note" id="providerNote"></div>
+      </section>
+
+      <section class="settings-section">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <div><h3>Conexión</h3><p>El modelo y la clave se guardan en este dispositivo.</p></div>
+        </div>
+        <div class="field-grid" id="connectionFields">
+          <label class="field">
+            <span>Modelo</span>
+            <input id="modelInput" type="text" spellcheck="false" autocomplete="off">
+          </label>
+          <label class="field" id="keyField">
+            <span>Clave API <small id="keyHint">opcional</small></span>
+            <div class="input-with-action">
+              <input id="keyInput" type="password" spellcheck="false" autocomplete="off" placeholder="Pega tu clave aquí">
+              <button type="button" id="toggleKeyBtn" aria-label="Mostrar clave"><svg class="icon"><use href="#i-eye"/></svg></button>
+            </div>
+          </label>
+        </div>
+        <button class="inline-link" id="providerHelpLink" type="button"><span id="providerHelpText">Cómo conseguir una clave</span> <svg class="icon"><use href="#i-arrow-out"/></svg></button>
+        <p class="connection-local" id="connectionLocal" hidden>El modo local no necesita modelo ni clave: las pistas salen de la base local de TypeCraft y de la documentación oficial.</p>
+      </section>
+
+      <section class="settings-section">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <div><h3>Aprendizaje y notas</h3><p>Más rigor, más pistas. Tú eliges el ritmo.</p></div>
+        </div>
+        <div class="pref-row">
+          <div>
+            <strong>Modo estricto</strong>
+            <p>Activa `strict` en TypeScript. Recomendado: los errores llegan antes y enseñan más.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="strictToggle"><span></span></label>
+        </div>
+        <div class="notes-dir-row">
+          <div>
+            <span class="field-label">Carpeta de notas</span>
+            <code id="notesDirLabel">—</code>
+          </div>
+          <button class="soft-button" id="chooseNotesBtn" type="button">Cambiar</button>
+        </div>
+      </section>
+
+      <div class="privacy-card">
+        <svg class="icon"><use href="#i-lock"/></svg>
+        <p><strong>Privacidad clara.</strong> Compilar y guardar notas ocurre en tu equipo. Al pedir mentoría, el código y los errores se envían al proveedor elegido. Usa <em>Solo pistas locales</em> si no quieres salir a internet.</p>
+      </div>
+    </div>
+
+    <footer class="settings-foot">
+      <span class="settings-version" id="settingsVersion">TypeCraft</span>
+      <div>
+        <button class="ghost-button" type="button" data-close-settings>Cancelar</button>
+        <button class="save-button" id="saveSettingsBtn" type="button">Guardar ajustes</button>
+      </div>
+    </footer>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/marked.umd.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="vendor/ace/ace.js"></script>
+<script src="vendor/ace/theme-one_dark.js"></script>
+<script src="vendor/ace/mode-typescript.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

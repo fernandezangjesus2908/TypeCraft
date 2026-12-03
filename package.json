@@ -1,0 +1,71 @@
+{
+  "name": "typecraft",
+  "version": "1.0.0",
+  "description": "TypeCraft · laboratorio de TypeScript con mentor IA que enseña con pistas, no con soluciones.",
+  "main": "main.js",
+  "author": "TypeCraft",
+  "license": "MIT",
+  "private": true,
+  "desktopName": "typecraft.desktop",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage --x64"
+  },
+  "dependencies": {
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "ace-builds": "^1.45.2",
+    "dompurify": "^3.5.1",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "marked": "^18.4.0"
+  },
+  "build": {
+    "appId": "io.typecraft.mentor",
+    "productName": "TypeCraft",
+    "artifactName": "TypeCraft-${version}-${arch}.AppImage",
+    "asar": true,
+    "compression": "normal",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "mentor.js",
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "src/vendor/tslib",
+        "to": "tslib",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "executableName": "typecraft",
+      "syncDesktopName": true,
+      "desktop": {
+        "entry": {
+          "Name": "TypeCraft",
+          "Comment": "Aprende TypeScript con un mentor que da pistas",
+          "Categories": "Development;Education;"
+        }
+      }
+    }
+  }
+}
